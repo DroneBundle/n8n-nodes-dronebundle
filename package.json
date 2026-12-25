@@ -1,0 +1,61 @@
+{
+	"name": "@dronebundle/n8n-nodes-dronebundle",
+	"version": "0.1.0",
+	"description": "n8n nodes for DroneBundle: manage drone projects, jobs and pilots, check airspace, and start workflows when a job changes or a drone map is ready",
+	"license": "MIT",
+	"homepage": "https://dronebundle.com/integrations/make-and-n8n",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"drone",
+		"dronebundle",
+		"airspace"
+	],
+	"author": {
+		"name": "DroneBundle",
+		"email": "support@dronebundle.com",
+		"url": "https://dronebundle.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/DroneBundle/n8n-nodes-dronebundle.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "npm run build && node --test \"test/*.test.js\"",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist",
+		"!dist/tsconfig.tsbuildinfo"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/DroneBundleApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/DroneBundle/DroneBundle.node.js",
+			"dist/nodes/DroneBundleTrigger/DroneBundleTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.7.4",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

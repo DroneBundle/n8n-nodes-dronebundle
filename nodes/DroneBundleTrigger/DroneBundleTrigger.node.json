@@ -1,0 +1,10 @@
+{
+	"node": "@dronebundle/n8n-nodes-dronebundle.droneBundleTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Productivity", "Miscellaneous"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://dronebundle.com/help/create-an-api-key" }],
+		"primaryDocumentation": [{ "url": "https://dronebundle.com/docs/webhooks/overview" }]
+	}
+}
